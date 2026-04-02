@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    </head>
+<body>
+    <script>
+        // Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBW4aU18IMejxRMj-PjV1iMQGBkIRsKMKM",
+  authDomain: "bk-shine-panel.firebaseapp.com",
+  projectId: "bk-shine-panel",
+  storageBucket: "bk-shine-panel.firebasestorage.app",
+  messagingSenderId: "180034902686",
+  appId: "1:180034902686:web:345bf98dd4e5216f86b98f"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // 2. ORDER KO DATABASE MEIN SAVE KARNE KA FUNCTION
+        async function finalOrder() {
+            const total = document.getElementById('total-val').innerText;
+            const address = document.getElementById('manual-address').value;
+            const mobile = "8510030667"; // User mobile
+
+            try {
+                // Firebase Database mein order likhna
+                await db.collection("orders").add({
+                    customer: "B.K User",
+                    mobile: mobile,
+                    amount: total,
+                    address: address,
+                    location: globalLocation,
+                    status: "Pending",
+                    time: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // WhatsApp Confirmation
+                const msg = encodeURIComponent(`Naya Order!\nTotal: ₹${total}\nLocation: ${globalLocation}`);
+                window.open(`https://wa.me/918510030667?text=${msg}`);
+                alert("Order Database mein save ho gaya!");
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Connection problem!");
+            }
+        }
+    </script>
+</body>
+</html>
